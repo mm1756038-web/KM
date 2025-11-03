@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KM STILO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+        }
+        .header .logo img {
+    height: 85px;   /* Aumenté el tamaño */
+    width: auto;    /* Mantiene proporción */
+}
+
+
+        /* HEADER */
+        .header {
+            width: 100%;
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #000;
+            border-bottom: 1px solid #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header .logo img {
+            height: 55px;
+        }
+
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 15px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .nav a:hover,
+        .nav .active {
+            color: #f4b6c2;
+        }
+
+        /* HERO */
+        .hero {
+            width: 100%;
+            height: 85vh;
+            background: url('banner.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 90px;
+            letter-spacing: 3px;
+            color: #f4b6c2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            margin-top: 25px;
+            background: #f4b6c2;
+            padding: 12px 38px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #fff;
+        }
+
+        /* COLECCIONES */
+      .colecciones {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.card {
+  position: relative;
+  width: 350px;   /* Más grande */
+  height: 450px;  /* Más alto */
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  border: 2px solid #000;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ocupa toda la card y se ve grande */
+}
+
+.card .txt {
+  position: absolute;
+  bottom: 10px;
+  background: #000000c9;
+  color: #fff;
+  font-weight: bold;
+  padding: 8px 18px;
+  border-radius: 8px;
+  letter-spacing: 2px;
+}
+
+
+        /* NOSOTROS LINK SECTION */
+        .link-nosotros {
+            text-align: center;
+            padding: 80px 50px;
+        }
+
+        .link-nosotros h2 {
+            font-size: 35px;
+            color: #f4b6c2;
+        }
+
+        .link-nosotros p {
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        .btn-sec {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 34px;
+            border: 1px solid #f4b6c2;
+            color: #f4b6c2;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: .3s;
+        }
+
+        .btn-sec:hover {
+            background: #f4b6c2;
+            color: #000;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            border-top: 1px solid #1a1a1a;
+            color: #888;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <img src="img/logo.png" alt="KM STILO">
+    </div>
+
+    <nav class="nav">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="mujer.html">Mujer</a>
+        <a href="hombre.html">Hombre</a>
+        <a href="nosotros.html">Nosotros</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Tu esencia, tu estilo, tu flow.</h1>
+    <p>Ropa urbana para quienes marcan diferencia.</p>
+    <a href="i" class="btn">VER COLECCIÓN</a>
+</section>
+
+<!-- NUEVA SECCIÓN DE COLECCIONES -->
+<section class="colecciones">
+    <a href="mujer.html" class="card">
+        <img src="img/mujer8.jpeg" alt="Colección Mujer">
+        <div class="txt">MUJER</div>
+    </a>
+
+    <a href="hombre.html" class="card">
+        <img src="img/hombre9.jpeg"Colección Hombre">
+        <div class="txt">HOMBRE</div>
+    </a>
+</section>
+
+<section class="link-nosotros">
+    <h2>Sobre Nosotros</h2>
+    <p>Somos una marca joven con estilo propio.</p>
+    <a href="nosotros.html" class="btn-sec">Conocer más</a>
+</section>
+
+<footer>
+    <p> 2025 KM STILO - Moda Urbana</p>
+</footer>
+
+</body>
+</html>

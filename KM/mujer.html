@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>KM STILO - Mujer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial, Helvetica, sans-serif;background:#0b0b0b;color:#fff}
+  header{background:#000;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+  header img{height:64px}
+  nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:700}
+  nav a:hover{color:#ff7ac4}
+
+
+
+  /* CARRITO FRANJA */
+  #carrito-bar{background:#f59ddb;border-bottom:3px solid #ff4da6;padding:14px 28px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;z-index:50}
+  #carrito-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  #carrito-list{max-height:160px;overflow:auto}
+  .cart-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #222}
+  .cart-item button{background:#ff4da6;border:none;color:#000;padding:5px 8px;border-radius:4px;cursor:pointer}
+  .cart-info{display:flex;gap:12px;align-items:center}
+  #finalizar-btn{background:#ff4da6;border:none;color:#000;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:700}
+
+  /* Productos grid */
+  .container{max-width:1200px;margin:28px auto;padding:0 18px}
+  h2.section-title{font-size:34px;text-align:center;margin-bottom:18px;letter-spacing:4px;color:#ffb6dd}
+  .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .product{background:#fff;color:#000;padding:14px;border-radius:8px;text-align:center}
+  .product img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background:#fff;
+  border-radius: 8px;
+}
+
+  .product h4{margin:10px 0;font-size:18px}
+  .product p.price{font-weight:700;color:#ff4da6;margin-bottom:8px}
+  .product button{background:#000;color:#fff;border:none;padding:10px;border-radius:6px;cursor:pointer;width:100%}
+
+  /* Modal */
+  .modal{display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;z-index:200}
+  .modal.show{display:flex}
+  .modal-box{background:#fff;color:#000;padding:20px;border-radius:10px;width:92%;max-width:420px;box-shadow:0 8px 30px rgba(0,0,0,0.4)}
+  .modal-box h3{margin-bottom:12px}
+  .modal-box input{width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccc;border-radius:6px}
+  .modal-box .confirm{background:#ff4da6;border:none;color:#000;padding:11px;border-radius:6px;cursor:pointer;font-weight:700;width:100%}
+  .close-x{position:absolute;right:18px;top:14px;background:none;border:none;font-size:22px;cursor:pointer;color:#fff}
+
+  /* Footer */
+  footer{background:#000;color:#aaa;text-align:center;padding:18px;margin-top:30px}
+
+  /* Responsive */
+  @media (max-width:720px){
+    header{padding:12px}
+    #carrito-bar{padding:12px}
+    .product img{height:200px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="img/logo.png" alt="KM STILO logo">
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="hombre.html">Hombre</a>
+    <a href="mujer.html">Mujer</a>
+    <a href="nosotros.html">Nosotros</a>
+  </nav>
+</header>
+
+<!-- CARRITO FRANJA -->
+<div id="carrito-bar">
+  <div id="carrito-top">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="font-weight:800;font-size:18px">🛒 Tu Carrito</div>
+      <div style="color:#272727">Items: <span id="cart-count">0</span></div>
+    </div>
+
+    <div class="cart-info">
+      <div style="font-weight:800">Total: $<span id="cart-total">0</span></div>
+      <button id="finalizar-btn" onclick="abrirModal()">Finalizar compra</button>
+    </div>
+  </div>
+
+  <div id="carrito-list"></div>
+</div>
+
+<div class="container">
+  <h2 class="section-title">TIENDA DE MUJER</h2>
+
+  <section class="products" id="productos">
+    <!-- Productos se generan por JS -->
+  </section>
+</div>
+
+<!-- Modal formulario -->
+<div id="modal" class="modal" role="dialog" aria-hidden="true">
+  <button class="close-x" onclick="cerrarModal()">✕</button>
+  <div class="modal-box">
+    <h3>Finalizar pedido</h3>
+    <input id="nombre" placeholder="Nombre completo" />
+    <input id="telefono" placeholder="Teléfono" />
+    <input id="direccion" placeholder="Dirección de envío" />
+    <input id="correo" placeholder="Correo (opcional)" />
+    <button class="confirm" onclick="confirmarPedido()">Enviar pedido por WhatsApp</button>
+  </div>
+</div>
+
+<footer>
+  KM STILO 2025 — Estilo Urbano • Envios a toda Colombia
+</footer>
+<script>
+/* Lista de productos */
+const productos = [
+  { id: 1, nombre: "Jean REF1", tipo: "camisa", talla: "M", precio: 75000, imagen: "img/prenda1.jpeg" },
+  { id: 2, nombre: "Vestido REF1", tipo: "body", talla: "M", precio: 85000, imagen: "img/mujer2.jpeg" },
+  { id: 3, nombre: "Conjunto REF9", tipo: "camisa", talla: "S", precio: 78000, imagen: "img/mujer3.jpeg" },
+  { id: 4, nombre: "Blusa REF3", tipo: "conjunto", talla: "M", precio: 140000, imagen: "img/mujer4.jpeg" },
+  { id: 5, nombre: "Blusa REF2", tipo: "pantalon", talla: "L", precio: 98000, imagen: "img/mujer5.jpeg" },
+  { id: 6, nombre: "Blusa REF1 ", tipo: "camisa", talla: "S", precio: 82000, imagen: "img/mujer6.jpeg" },
+  { id: 7, nombre: "Conjunto REF8", tipo: "camisa", talla: "S", precio: 79000, imagen: "img/mujer7.jpeg" },
+  { id: 8, nombre: "Conjunto REF7", tipo: "body", talla: "M", precio: 88000, imagen: "img/mujer8.jpeg" },
+  { id: 9, nombre: "Conjunto REF6", tipo: "camisa", talla: "L", precio: 82000, imagen: "img/mujer9.jpeg" },
+  { id: 10, nombre: "Conjunto REF5", tipo: "camisa", talla: "S", precio: 85000, imagen: "img/mujer10.jpeg" },
+  { id: 12, nombre: "Conjunto REF1", tipo: "camisa", talla: "M", precio: 92000, imagen: "img/mujer12.jpeg" },
+  { id: 13, nombre: "Vestido REF2", tipo: "camisa", talla: "S", precio: 78000, imagen: "img/mujer13.jpeg" },
+  { id: 14, nombre: "Conjunto REF2", tipo: "conjunto", talla: "M", precio: 160000, imagen: "img/mujer14.jpeg" },
+  { id: 15, nombre: "Conjunto REF3", tipo: "camisa", talla: "M", precio: 88000, imagen: "img/mujer15.jpeg" },
+  { id: 16, nombre: "Conjunto REF4", tipo: "conjunto", talla: "L", precio: 110000, imagen: "img/mujer16.jpeg" },
+  { id: 17, nombre: "Conjunto REF10", tipo: "conjunto", talla: "L", precio: 110000, imagen: "img/mujer17.jpeg" },
+];
+
+/* Carrito */
+let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+/* Mostrar productos */
+function mostrarProductos() {
+  let cont = document.getElementById("productos");
+  cont.innerHTML = "";
+  productos.forEach((p, i) => {
+    cont.innerHTML += `
+      <div class="product">
+        <img src="${p.imagen}" alt="${p.nombre}">
+        <h4>${p.nombre}</h4>
+        <p>$${p.precio.toLocaleString()}</p>
+        <button onclick="agregar(${i})">Agregar al carrito</button>
+      </div>
+    `;
+  });
+}
+mostrarProductos();
+
+/* Agregar producto */
+function agregar(i){
+  carrito.push(productos[i]);
+  localStorage.setItem('carrito', JSON.stringify(carrito));
+  mostrarCarrito();
+}
+
+/* Guardar Carrito */
+function guardarCarrito(){
+  localStorage.setItem('carrito', JSON.stringify(carrito));
+}
+
+/* Mostrar Carrito */
+function mostrarCarrito(){
+  const lista = document.getElementById('carrito-list');
+  lista.innerHTML = '';
+  let total = 0;
+
+  carrito.forEach((item, idx)=>{
+    total += item.precio;
+    lista.innerHTML += `
+      <div class="cart-item">
+        <span>${item.nombre} - $${item.precio.toLocaleString()}</span>
+        <button onclick="eliminar(${idx})">Eliminar</button>
+      </div>
+    `;
+  });
+
+  document.getElementById('cart-total').innerText = total.toLocaleString();
+  document.getElementById('cart-count').innerText = carrito.length;
+}
+mostrarCarrito();
+
+/* Eliminar producto */
+function eliminar(index){
+  carrito.splice(index,1);
+  guardarCarrito();
+  mostrarCarrito();
+}
+
+/* Modal */
+function abrirModal(){
+  document.getElementById('modal').classList.add('show');
+}
+function cerrarModal(){
+  document.getElementById('modal').classList.remove('show');
+}
+
+/* Confirmar pedido */
+function confirmarPedido(){
+  const nombre = document.getElementById('nombre').value.trim();
+  const telefono = document.getElementById('telefono').value.trim();
+  const direccion = document.getElementById('direccion').value.trim();
+  const correo = document.getElementById('correo').value.trim();
+
+  if(!nombre || !telefono || !direccion){
+    alert('Por favor completa nombre, teléfono y dirección.');
+    return;
+  }
+
+  let mensaje = `*PEDIDO KM STILO*%0A%0ACliente: ${nombre}%0ATeléfono: ${telefono}%0ADirección: ${direccion}%0ACorreo: ${correo}%0A%0AProductos:%0A`;
+  let total = 0;
+  carrito.forEach(p => {
+    mensaje += `- ${p.nombre} - $${p.precio.toLocaleString()}%0A`;
+    total += p.precio;
+  });
+
+  mensaje += `%0A*Total:* $${total.toLocaleString()}`;
+
+  window.open(`https://wa.me/573008912419?text=${mensaje}`);
+
+  carrito = [];
+  guardarCarrito();
+  mostrarCarrito();
+  cerrarModal();
+}
+</script>
+

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>KM STILO - Hombre</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial, Helvetica, sans-serif;background:#050505;color:#fff}
+  header{background:#000;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+  header img{height:64px}
+  nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:700}
+  nav a:hover{color:#ff7ac4}
+
+  #carrito-bar{background:#f59ddb;border-bottom:3px solid #ff4da6;padding:14px 28px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;z-index:50}
+  #carrito-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  #carrito-list{max-height:160px;overflow:auto}
+  .cart-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #222}
+  .cart-item button{background:#ff4da6;border:none;color:#000;padding:5px 8px;border-radius:4px;cursor:pointer}
+  .cart-info{display:flex;gap:12px;align-items:center}
+  #finalizar-btn{background:#ff4da6;border:none;color:#000;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:700}
+
+  .container{max-width:1200px;margin:28px auto;padding:0 18px}
+  h2.section-title{font-size:34px;text-align:center;margin-bottom:18px;letter-spacing:4px;color:#ffb6dd}
+  .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .product{background:#fff;color:#000;padding:14px;border-radius:8px;text-align:center}
+ .product img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background:#fff;
+  border-radius: 8px;
+}
+
+
+  .product h4{margin:10px 0;font-size:18px}
+  .product p.price{font-weight:700;color:#ff4da6;margin-bottom:8px}
+  .product select{width:100%;padding:8px;margin-bottom:8px;border-radius:6px;border:1px solid #bbb}
+  .product button{background:#000;color:#fff;border:none;padding:10px;border-radius:6px;cursor:pointer;width:100%}
+
+  .modal{display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;z-index:200}
+  .modal.show{display:flex}
+  .modal-box{background:#fff;color:#000;padding:20px;border-radius:10px;width:92%;max-width:420px;box-shadow:0 8px 30px rgba(0,0,0,0.4)}
+  .modal-box input{width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccc;border-radius:6px}
+  .modal-box .confirm{background:#ff4da6;border:none;color:#000;padding:11px;border-radius:6px;cursor:pointer;font-weight:700;width:100%}
+  .close-x{position:absolute;right:18px;top:14px;background:none;border:none;font-size:22px;cursor:pointer;color:#fff}
+
+  footer{margin-top:30px;background:#000;color:#aaa;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="img/logo.png" alt="KM STILO logo">
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="hombre.html">Hombre</a>
+    <a href="mujer.html">Mujer</a>
+    <a href="nosotros.html">Nosotros</a>
+  </nav>
+</header>
+
+<div id="carrito-bar">
+  <div id="carrito-top">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="font-weight:800;font-size:18px">🛒 Tu Carrito</div>
+      <div style="color:#272727">Items: <span id="cart-count">0</span></div>
+    </div>
+
+    <div class="cart-info">
+      <div style="font-weight:800">Total: $<span id="cart-total">0</span></div>
+      <button id="finalizar-btn" onclick="abrirModal()">Finalizar compra</button>
+    </div>
+  </div>
+
+  <div id="carrito-list"></div>
+</div>
+
+<div class="container">
+  <h2 class="section-title">TIENDA DE HOMBRE</h2>
+  <section class="products" id="productos"></section>
+</div>
+
+<div id="modal" class="modal">
+  <button class="close-x" onclick="cerrarModal()">✕</button>
+  <div class="modal-box">
+    <h3>Finalizar pedido</h3>
+    <input id="nombre" placeholder="Nombre completo" />
+    <input id="telefono" placeholder="Teléfono" />
+    <input id="direccion" placeholder="Dirección de envío" />
+    <input id="correo" placeholder="Correo (opcional)" />
+    <button class="confirm" onclick="confirmarPedido()">Enviar pedido por WhatsApp</button>
+  </div>
+</div>
+
+<footer>KM STILO 2025 — Estilo Urbano • Envios a toda Colombia</footer>
+
+<script>
+let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+/* ✅ GORRAS (10) + BOLSOS (4) */
+const productos = [
+  /* Gorras con colores */
+  ...Array.from({length:8}).map((_,i)=>({
+    nombre:`Gorra Ref${i+1}`,
+    precio:30000,
+    colores:['Negro','Rojo','Beige','Camuflada','Blanco','Verde','Estampado'],
+    imgBase:`img/hombre${i+1}.jpeg`
+  })),
+
+  /* Bolsos */
+  {nombre:'Cangurera Ref1', precio:85000, img:'img/bolso1.jpeg'},
+  {nombre:'Bolso Ref1', precio:65000, img:'img/bolso2.jpeg'},
+  {nombre:'Cangurera Ref2', precio:45000, img:'img/bolso3.jpeg'},
+  {nombre:'Bolso Ref2', precio:90000, img:'img/bolso4.jpeg'},
+];
+
+function renderProductos(){
+  const cont = document.getElementById('productos');
+  cont.innerHTML = '';
+  productos.forEach((p,i)=>{
+    if(p.colores){
+      cont.innerHTML += `
+      <article class="product">
+        <img src="${p.imgBase}" id="prod-img-${i}">
+        <h4>${p.nombre}</h4>
+        <p class="price">$${p.precio.toLocaleString()}</p>
+        <select id="select-color-${i}">
+          ${p.colores.map(c=>`<option>${c}</option>`).join('')}
+        </select>
+        <button onclick="agregarConColor(${i})">Agregar al carrito</button>
+      </article>`;
+    } else {
+      cont.innerHTML += `
+      <article class="product">
+        <img src="${p.img}" alt="${p.nombre}">
+        <h4>${p.nombre}</h4>
+        <p class="price">$${p.precio.toLocaleString()}</p>
+        <button onclick="agregar(${i})">Agregar al carrito</button>
+      </article>`;
+    }
+  });
+}
+renderProductos();
+
+document.addEventListener('change', e=>{
+ if(e.target.id.startsWith('select-color-')){
+   const i = e.target.id.split('-').pop();
+   const prod = productos[i];
+   document.getElementById(`prod-img-${i}`).src = prod.imgBase;
+ }
+});
+
+function guardarCarrito(){ localStorage.setItem('carrito', JSON.stringify(carrito)); }
+function agregar(i){ carrito.push(productos[i]); guardarCarrito(); mostrarCarrito(); }
+function agregarConColor(i){
+  const p = productos[i];
+  const color = document.getElementById(`select-color-${i}`).value;
+  carrito.push({nombre:`${p.nombre} - ${color}`, precio:p.precio});
+  guardarCarrito(); mostrarCarrito();
+}
+function eliminar(i){ carrito.splice(i,1); guardarCarrito(); mostrarCarrito(); }
+
+function mostrarCarrito(){
+  const lista = document.getElementById('carrito-list');
+  lista.innerHTML = '';
+  let total = 0;
+  carrito.forEach((p,i)=>{
+    total+=p.precio;
+    lista.innerHTML+=`<div class="cart-item">
+      <div>${p.nombre} - $${p.precio.toLocaleString()}</div>
+      <div><button onclick="eliminar(${i})">Eliminar</button></div>
+    </div>`;
+  });
+  document.getElementById('cart-total').innerText = total.toLocaleString();
+  document.getElementById('cart-count').innerText = carrito.length;
+}
+mostrarCarrito();
+
+function abrirModal(){ document.getElementById('modal').classList.add('show'); }
+function cerrarModal(){ document.getElementById('modal').classList.remove('show'); }
+
+function confirmarPedido(){
+  let nombre = nombre.value.trim(), tel = telefono.value.trim(), dir = direccion.value.trim();
+  if(!nombre || !tel || !dir){ alert("Completa los datos"); return; }
+  let msg=`*PEDIDO KM STILO*%0A%0ACliente: ${nombre}%0ATeléfono: ${tel}%0ADirección: ${dir}%0A%0AProductos:%0A`;
+  let total=0;
+  carrito.forEach(p=>{ msg+=`- ${p.nombre} - $${p.precio.toLocaleString()}%0A`; total+=p.precio; });
+  msg+=`%0A*Total:* $${total.toLocaleString()}`;
+  window.open(`https://wa.me/573008912419?text=${msg}`);
+  carrito=[]; guardarCarrito(); mostrarCarrito(); cerrarModal();
+}
+</script>
+</body>
+</html>
